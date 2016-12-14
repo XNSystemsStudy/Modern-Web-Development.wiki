@@ -33,7 +33,11 @@ $ npm install <package> --save-dev
 ```bash
 $ npm install --production
 ```
-package.json의 "dependencies"에 있는 패키지만 설치한다. "devDependencies"에 있는 패키지는 설치하지 않는다.
+package.json의 "dependencies"에 있는 패키지만 설치한다. 
+"devDependencies"에 있는 패키지는 설치하지 않는다.
+개발 과정에 필요한 패키지를 제외하고 서비스에 필요한 패키지만 설치한다는 의미가 된다.
+
+
 
 
 ### bin
