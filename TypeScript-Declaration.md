@@ -8,7 +8,7 @@ interface SumFunc {
 }
 ```
 
-type를 이용할 수 있다.
+type을 이용할 수 있다.
 
 ```typescript
 type SumFunc = (a:number, b:number) => number;
@@ -21,4 +21,21 @@ var fn: SumFunc = function(a, b) {
         return a + b;
 }
 ```
+
+## 배열
+```typescript
+interface NameList {
+    [index: number]: string;
+}
+```
+
+```typescript
+type NameList = Array<string>;
+```
+
+```typescript
+let users:NameList = ['kim', 'lee', 'park'];
+```
+
+
 
