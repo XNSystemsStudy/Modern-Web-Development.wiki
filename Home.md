@@ -1,5 +1,5 @@
 # 최신 웹 개발
 
 ### 목차
-* [[TypeScript|TypeScript]]
+* [[TypeScript|typescript/TypeScript]]
 * [[NPM|NPM]]
