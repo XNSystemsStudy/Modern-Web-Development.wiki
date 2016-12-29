@@ -84,4 +84,18 @@ let rect = new Retangle(200, 200);
 let shapes: Drawable[] = [circle, rect];
 ```
 
+## constructor
+Constructor는 인스턴스 요소가 아닌 클래스의 정적인 요소가 된다. 프로토콜을 기술할 때 함께 사용할 수 없다. 
 
+```typescript
+interface ShapeConstructor {
+    new (width: number, height: number): Drawable;
+}
+
+function shapeFactory(ctor: ShapeConstructor, width: number, height: number) {
+    return new ctor(width, height);
+}
+
+let circle = shapeFactory(Circle, 100, 100);
+let rect = shapeFactory(Retangle, 200, 200);
+```
