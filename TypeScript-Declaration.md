@@ -39,7 +39,7 @@ type NameList = Array<string>;
 let users:NameList = ['kim', 'lee', 'park'];
 ```
 
-## 프로토콜(인터페이스)
+## 프로토콜(인터페이스), 메소드
 Objectvice-C와 swift에서 사용하는 protocol에 해당한다. 자바에서는 인터페이스라고 부른다. TypeScript에서의 interface는 광범위하게 사용하기 때문에 문맥에 따른 의미를 명확하게 구분해야 한다.
 
 프로토콜로 사용하는 interface는 클래스의 인스턴스 요소만 기술해야 한다.
