@@ -44,6 +44,8 @@ Objectvice-C와 swift에서 사용하는 protocol에 해당한다. 자바에서�
 
 프로토콜로 사용하는 interface는 클래스의 인스턴스 요소만 기술해야 한다.
 
+아래의 코드에서 Triangle은 implements를 통한 Drawable을 구현하지는 않았지만 duck typing의 적용되어 Drawable을 따른다고 판단한다.
+
 ```typescript
 interface Drawable {
     width: number;
@@ -78,10 +80,22 @@ class Retangle implements Drawable {
     }
     draw() {}
 }
+
+class Triangle {
+    width: number;
+    height: number;
+    constructor(width: number, height: number) {
+        this.width = width;
+        this.height = height;
+    }
+    draw() {}
+}
+
 let circle = new Circle(100, 100);
 let rect = new Retangle(200, 200);
+let tri = new Triangle(300, 300);
 
-let shapes: Drawable[] = [circle, rect];
+let shapes: Drawable[] = [circle, rect, tri];
 ```
 
 ## constructor
