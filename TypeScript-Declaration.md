@@ -99,3 +99,49 @@ function shapeFactory(ctor: ShapeConstructor, width: number, height: number) {
 let circle = shapeFactory(Circle, 100, 100);
 let rect = shapeFactory(Retangle, 200, 200);
 ```
+
+## 함수이면서 오브젝트
+자바스크립트만의 독특한 특징 중 하나가 함수는 오브젝트라는 것이다. 기존의 라이브러리는 이런 패턴을 많이 사용하고 있다. 이런 경우에는 다음과 같이 표현할 수 있다.
+
+```typescript
+interface Counter {
+    (start: number): string;
+    start: number;
+    current: number;
+    interval: number;
+    inc(): void;
+    reset(): void;
+    show(): void;
+}
+
+function getCounter(): Counter {
+    let counter: Counter = <Counter>function (start: number) { 
+        counter.start = start;
+        counter.current = start;
+    };
+    // let counter: Counter = <Counter>function (start: number) { };
+    counter.interval = 10;
+    counter.reset = function () { 
+        counter.current = counter.start; 
+    };
+    counter.inc = function () { 
+        counter.current += counter.interval; 
+    };
+    counter.show = function() {
+        console.log(`current = ${counter.current}`);
+    }
+    return counter;
+}
+
+let c1 = getCounter();
+let c2 = getCounter();
+c1(10);
+c2(1000);
+c1.show();
+c2.show();
+
+c1.inc();
+c2.inc();
+c1.show();
+c2.show();
+```
