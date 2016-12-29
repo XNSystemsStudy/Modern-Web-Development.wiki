@@ -119,7 +119,6 @@ function getCounter(): Counter {
         counter.start = start;
         counter.current = start;
     };
-    // let counter: Counter = <Counter>function (start: number) { };
     counter.interval = 10;
     counter.reset = function () { 
         counter.current = counter.start; 
